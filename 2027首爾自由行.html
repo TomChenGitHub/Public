@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 韓國首爾 6天5夜親子自由行</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1e3a5f;
+      --accent: #3b82f6;
+      --soft-blue: #eaf2ff;
+      --soft-orange: #fff4e6;
+      --orange-text: #c25e00;
+      --soft-green: #e8f8f0;
+      --green-text: #137333;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8e 100%);
+      color: #ffffff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      background: var(--soft-blue);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .day-section {
+      background: var(--card);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      scroll-margin-top: 64px;
+    }
+
+    .day-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-header h2 {
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .day-date {
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .timeline {
+      padding: 16px 20px;
+    }
+
+    .item {
+      position: relative;
+      padding-left: 20px;
+      padding-bottom: 18px;
+      border-left: 2px solid #dbeafe;
+    }
+
+    .item:last-child {
+      padding-bottom: 4px;
+      border-left-color: transparent;
+    }
+
+    .item::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px #dbeafe;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .time {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      background: var(--soft-blue);
+      color: var(--primary);
+    }
+
+    .title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .transport-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      margin-top: 6px;
+    }
+
+    .transport-route {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .transport-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tag-suggest {
+      background: var(--soft-green);
+      color: var(--green-text);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .tag-backup {
+      background: var(--soft-orange);
+      color: var(--orange-text);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .tag-duration {
+      background: #eef2f6;
+      color: #475569;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .transport-note {
+      color: #475569;
+      font-size: 0.84rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🇰🇷 2027 首爾 6天5夜親子自由行</h1>
+    <p>3大1小行程表與交通移動指南（不含費用資訊）</p>
+  </header>
+
+  <nav class="nav-bar">
+    <a class="nav-btn" href="#day1">Day 1 (1/26)</a>
+    <a class="nav-btn" href="#day2">Day 2 (1/27)</a>
+    <a class="nav-btn" href="#day3">Day 3 (1/28)</a>
+    <a class="nav-btn" href="#day4">Day 4 (1/29)</a>
+    <a class="nav-btn" href="#day5">Day 5 (1/30)</a>
+    <a class="nav-btn" href="#day6">Day 6 (1/31)</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- DAY 1 -->
+    <section id="day1" class="day-section">
+      <div class="day-header">
+        <h2>✈️ Day 1｜出發前往首爾・入住弘大</h2>
+        <span class="day-date">2027/01/26 (二)</span>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <div class="item-top"><span class="time">17:30</span><span class="badge">交通</span></div>
+          <div class="title">抵達桃園機場 (TPE) 第1航廈</div>
+          <div class="meta">📍 桃園機場 T1｜搭乘台灣虎航 IT602（20:00 起飛，23:30 抵達仁川）</div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">23:30</span><span class="badge">交通</span></div>
+          <div class="title">抵達仁川機場 (ICN) & 接機</div>
+          <div class="meta">📍 仁川機場 T1 入境大廳｜Klook 9人座中文司機接機，領取 WOWPASS 與 T-money</div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">01:00</span><span class="badge">住宿</span></div>
+          <div class="title">前往麻浦區弘大商圈住宿處（Airbnb）</div>
+          <div class="meta">📍 弘大 Seogang-ro 13-gil｜已改為 1/26 入住 5 晚，抵達後直接休息</div>
+          <div class="transport-box">
+            <div class="transport-route">🚗 仁川國際機場 T1 ➔ 麻浦區弘大商圈住宿處</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：已預訂專車接送</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 約 50–60 分</span>
+            </div>
+            <div class="transport-note">中文司機直接送達住宿處，深夜免搬行李轉車。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section id="day2" class="day-section">
+      <div class="day-header">
+        <h2>🧸 Day 2｜吉伊卡哇・弘大延南洞漫步</h2>
+        <span class="day-date">2027/01/27 (三)</span>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <div class="item-top"><span class="time">09:30</span><span class="badge">購物</span></div>
+          <div class="title">龍山 I'Park Mall & 吉伊卡哇韓服限定店</div>
+          <div class="meta">📍 龍山站 Living Park 3F｜10:00 前抵達抽號碼牌，每人每款限購 1 隻</div>
+          <div class="transport-box">
+            <div class="transport-route">🚇 弘大住宿處 ➔ 龍山 I'Park Mall</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：捷運/步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 捷運 25 分 / 車 20 分</span>
+            </div>
+            <div class="transport-note">弘大入口站搭「京義中央線」直達龍山站（1 號出口連通商場）。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">12:30</span><span class="badge">美食</span></div>
+          <div class="title">午餐：Taste Park 美食街 / 在地蔘雞湯</div>
+          <div class="meta">📍 I'Park Mall 內｜不辣餐點選擇多，暖身美食</div>
+          <div class="transport-box">
+            <div class="transport-route">🚶 龍山 I'Park Mall 內移動</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：步行</span>
+              <span class="tag-duration">⏱️ 步行 3 分</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">14:30</span><span class="badge">購物</span></div>
+          <div class="title">弘大商圈 & 延南洞文創街區漫步</div>
+          <div class="meta">📍 弘益大學站 3 號出口｜文創小店、人生四格拍貼機、AK PLAZA 動漫周邊</div>
+          <div class="transport-box">
+            <div class="transport-route">🚇 龍山 I'Park Mall ➔ 弘大商圈 & 延南洞</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：捷運/步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 捷運 20 分 / 車 20 分</span>
+            </div>
+            <div class="transport-note">龍山站搭「京義中央線」直達弘大入口站 3 號出口。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">18:00</span><span class="badge">美食</span></div>
+          <div class="title">晚餐：荒謬的生肉（厚切五花肉）</div>
+          <div class="meta">📍 弘大店｜不辣烤肉，建議 17:30–18:00 避開尖峰</div>
+          <div class="transport-box">
+            <div class="transport-route">🚶 延南洞文創街區 ➔ 荒謬的生肉 (弘大店)</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 步行 12 分 / 車 5 分</span>
+            </div>
+            <div class="transport-note">弘大商圈內步行可達，若小孩走累可搭計程車。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">20:30</span><span class="badge">甜點</span></div>
+          <div class="title">甜點：Colline 咖啡廳（招牌柿子冰）</div>
+          <div class="meta">📍 弘大 / 上水一帶｜營業至 23:00，整顆熟甜紅柿冰</div>
+          <div class="transport-box">
+            <div class="transport-route">🚶 荒謬的生肉 ➔ Colline 咖啡廳 ➔ 返回弘大住宿</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 各約步行 8–12 分 / 車 4–5 分</span>
+            </div>
+            <div class="transport-note">沿途逛街散步回住宿休息，若提較多戰利品可搭計程車。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 3 -->
+    <section id="day3" class="day-section">
+      <div class="day-header">
+        <h2>🐠 Day 3｜聖水洞調香・水族館・漢江遊覽船</h2>
+        <span class="day-date">2027/01/28 (四)</span>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <div class="item-top"><span class="time">10:00</span><span class="badge">體驗</span></div>
+          <div class="title">聖水洞 .NOTE 客製化香水工坊</div>
+          <div class="meta">📍 聖水洞｜預約 10:30 時段（建議 09:40 出發）；可順拍 Cube 娛樂</div>
+          <div class="transport-box">
+            <div class="transport-route">🚇 弘大住宿處 ➔ 聖水洞 .NOTE 香水工坊</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：捷運/步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 捷運 38 分 / 車 35 分</span>
+            </div>
+            <div class="transport-note">地鐵 2 號線「弘大入口站」直達「聖水站」（免轉乘）。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">13:00</span><span class="badge">美食</span></div>
+          <div class="title">聖水洞咖啡街 & Saddler Haus</div>
+          <div class="meta">📍 聖水洞 / 新沙洞｜現烤可朗芙 + Affogato（建議 15:00 前抵達）</div>
+          <div class="transport-box">
+            <div class="transport-route">🚶 聖水洞 .NOTE 香水工坊 ➔ 聖水洞咖啡街</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：步行</span>
+              <span class="tag-duration">⏱️ 步行 5–10 分</span>
+            </div>
+            <div class="transport-note">同在聖水洞商圈內，步行即可抵達。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">15:30</span><span class="badge">親子娛樂</span></div>
+          <div class="title">SEA LIFE COEX 水族館 & 星空圖書館</div>
+          <div class="meta">📍 三成站 COEX Mall B1｜全室內恆溫避寒，開通首爾轉轉卡第 1 站</div>
+          <div class="transport-box">
+            <div class="transport-route">🚇 聖水洞咖啡街 ➔ COEX 水族館</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：捷運/步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 捷運 20 分 / 車 15 分</span>
+            </div>
+            <div class="transport-note">聖水站搭地鐵 2 號線至「三成站」5/6 號出口連通 COEX。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">17:30</span><span class="badge">購物</span></div>
+          <div class="title">K-pop 周邊商品購物</div>
+          <div class="meta">📍 江南 / COEX 周邊｜採買偶像專輯與周邊（商場內步行 5–10 分）</div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">19:00</span><span class="badge">親子娛樂</span></div>
+          <div class="title">依戀漢江遊覽船（晚間夜景班次）</div>
+          <div class="meta">📍 汝矣島漢江公園 1 號碼頭｜轉轉卡第 2 站；務必攜帶實體護照提早 30–40 分報到</div>
+          <div class="transport-box">
+            <div class="transport-route">🚕 COEX 周邊 ➔ 汝矣島 1 號碼頭 ➔ 返回弘大住宿</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：全程搭計程車</span>
+              <span class="tag-duration">⏱️ 去程車 25 分 / 回程車 15 分</span>
+            </div>
+            <div class="transport-note">趕 19:00 班次建議直接搭計程車省時；遊覽船結束後夜晚較冷，搭計程車過江回弘大最舒服。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 4 -->
+    <section id="day4" class="day-section">
+      <div class="day-header">
+        <h2>🏯 Day 4｜景福宮韓服・廣藏市場・汗蒸幕</h2>
+        <span class="day-date">2027/01/29 (五)</span>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <div class="item-top"><span class="time">09:30</span><span class="badge">文化體驗</span></div>
+          <div class="title">景福宮 & 韓服體驗（守門將換崗儀式）</div>
+          <div class="meta">📍 景福宮站 5 號出口｜10:00 光化門換崗儀式；內搭發熱衣保暖</div>
+          <div class="transport-box">
+            <div class="transport-route">🚇 弘大住宿處 ➔ 景福宮</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：捷運/步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 捷運 28 分 / 車 22 分</span>
+            </div>
+            <div class="transport-note">地鐵 2 號線至「乙支路3街」轉 3 號線至「景福宮站」5 號出口。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">12:30</span><span class="badge">美食</span></div>
+          <div class="title">午餐：廣藏市場在地小吃巡禮</div>
+          <div class="meta">📍 鐘路5街站 8 號出口｜現煎綠豆煎餅、麻藥紫菜飯捲、魚板湯、刀削麵</div>
+          <div class="transport-box">
+            <div class="transport-route">🚇 景福宮 ➔ 廣藏市場</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：捷運/步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 捷運 18 分 / 車 12 分</span>
+            </div>
+            <div class="transport-note">3 號線至「鐘路3街」轉 1 號線至「鐘路5街站」8 號出口。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">15:00</span><span class="badge">體驗</span></div>
+          <div class="title">東廟 SPAREX 汗蒸幕（家庭放鬆）</div>
+          <div class="meta">📍 東廟站 6 號出口 13F｜體驗搓澡、甜米露與烤雞蛋</div>
+          <div class="transport-box">
+            <div class="transport-route">🚇 廣藏市場 ➔ 東廟 SPAREX 汗蒸幕</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：捷運/步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 捷運 10 分 / 車 7 分</span>
+            </div>
+            <div class="transport-note">1 號線「鐘路5街站」坐 2 站至「東廟站」6 號出口 13F。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">19:00</span><span class="badge">美食</span></div>
+          <div class="title">晚餐：一隻雞（Dakhanmari）& 炸雞宵夜</div>
+          <div class="meta">📍 鐘路 / 東大門一隻雞街｜暖胃鍋物；回房可點橋村或 BHC 炸雞</div>
+          <div class="transport-box">
+            <div class="transport-route">🚶 東廟汗蒸幕 ➔ 一隻雞 ➔ 返回弘大住宿</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：步行後搭捷運</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 步行 12 分；回程捷運 25 分 / 車 22 分</span>
+            </div>
+            <div class="transport-note">沿清溪川散步去吃一隻雞（汗蒸幕後怕吹風也可搭計程車）；餐後由「東大門歷史文化公園站」搭 2 號線直達弘大。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 5 -->
+    <section id="day5" class="day-section">
+      <div class="day-header">
+        <h2>🗼 Day 5｜麗芬聚皮膚科・明洞逛街・南山夜景</h2>
+        <span class="day-date">2027/01/30 (六)</span>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <div class="item-top"><span class="time">10:00</span><span class="badge">體驗</span></div>
+          <div class="title">韓國麗芬聚國際皮膚科（弘大國際店）</div>
+          <div class="meta">📍 弘大 H-Cube 大樓 4F｜10:00 準時報到，中文翻譯陪同，記得退稅</div>
+          <div class="transport-box">
+            <div class="transport-route">🚶 弘大住宿處 ➔ 麗芬聚皮膚科</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 步行 8 分 / 車 4 分</span>
+            </div>
+            <div class="transport-note">弘大商圈內步行即可抵達。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">13:30</span><span class="badge">購物</span></div>
+          <div class="title">明洞商圈（12F 大創旗艦店）& 樂天超市</div>
+          <div class="meta">📍 明洞站 1 號出口｜採買伴手禮、美妝、文具聯名小物</div>
+          <div class="transport-box">
+            <div class="transport-route">🚇 麗芬聚皮膚科 (弘大) ➔ 明洞商圈</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：捷運/步行</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 捷運 20 分 / 車 20 分</span>
+            </div>
+            <div class="transport-note">2 號線「弘大入口站」至「乙支路入口站」步行，或至「東大門歷史文化公園」轉 4 號線至「明洞站」1 號出口。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">17:00</span><span class="badge">美食</span></div>
+          <div class="title">明洞夜市小吃邊走邊吃</div>
+          <div class="meta">📍 明洞主街｜草莓大福、糖餅、起司龍蝦尾、雞蛋糕（商圈內步行 5 分）</div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">18:30</span><span class="badge">景點</span></div>
+          <div class="title">南山纜車 & N首爾塔觀景台百萬夜景</div>
+          <div class="meta">📍 南山公園｜轉轉卡第 3 站兌換觀景台門票；南山纜車需現場另購來回票</div>
+          <div class="transport-box">
+            <div class="transport-route">🚶 明洞主街 ➔ 南山纜車乘車處</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：步行/斜坡電梯</span>
+              <span class="tag-backup">備案：計程車</span>
+              <span class="tag-duration">⏱️ 步行 12 分 / 車 5 分</span>
+            </div>
+            <div class="transport-note">可搭「南山奧魯米免費斜坡電梯」上纜車站，吃飽太累可直接搭計程車。</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">20:30</span><span class="badge">美食</span></div>
+          <div class="title">晚餐：끼로끼로 (Kkiro Kkiro) 韓式烤肉</div>
+          <div class="meta">📍 新村 / 弘大交界｜營業至 24:00，排骨烤肉</div>
+          <div class="transport-box">
+            <div class="transport-route">🚕 南山纜車站 ➔ 韓式烤肉 ➔ 返回弘大住宿</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：搭計程車前往餐廳，餐後散步回住宿</span>
+              <span class="tag-duration">⏱️ 車 18 分；餐後步行 10 分</span>
+            </div>
+            <div class="transport-note">下山後時間較晚，直接搭計程車去吃烤肉最省力；吃完再散步回弘大住宿。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 6 -->
+    <section id="day6" class="day-section">
+      <div class="day-header">
+        <h2>🛍️ Day 6｜弘大早午餐・最後採買・搭機返台</h2>
+        <span class="day-date">2027/01/31 (日)</span>
+      </div>
+      <div class="timeline">
+        <div class="item">
+          <div class="item-top"><span class="time">09:30</span><span class="badge">美食</span></div>
+          <div class="title">早餐：弘大周邊韓式吐司／早午餐</div>
+          <div class="meta">📍 弘大商圈｜Isaac Toast / Egg Drop 等早午餐店，步行即可抵達</div>
+          <div class="transport-box">
+            <div class="transport-route">🚶 弘大住宿處 ➔ 弘大早餐美食</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：步行</span>
+              <span class="tag-duration">⏱️ 步行 5–10 分</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">11:30</span><span class="badge">住宿</span></div>
+          <div class="title">整理行李 & 辦理退房</div>
+          <div class="meta">📍 麻浦區 Airbnb｜11:00 前返回住宿退房並寄放行李於房東處（步行 5–10 分）</div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">12:30</span><span class="badge">購物</span></div>
+          <div class="title">弘大特色咖啡廳 & Olive Young 最後採買</div>
+          <div class="meta">📍 弘大商圈｜午餐、Olive Young 退稅補貨（步行約 10 分，備案計程車 5 分）</div>
+        </div>
+
+        <div class="item">
+          <div class="item-top"><span class="time">21:00</span><span class="badge">交通</span></div>
+          <div class="title">前往仁川機場 (ICN) 搭機返台</div>
+          <div class="meta">📍 仁川機場 T1｜搭乘台灣虎航 IT603（02/01 00:30 起飛，02:15 抵達桃園）</div>
+          <div class="transport-box">
+            <div class="transport-route">🚇 弘大住宿處（取行李）➔ 仁川國際機場 T1</div>
+            <div class="transport-tags">
+              <span class="tag-suggest">建議：AREX 機場快線</span>
+              <span class="tag-backup">備案：大型計程車</span>
+              <span class="tag-duration">⏱️ 機場快線 53 分 / 車 55 分</span>
+            </div>
+            <div class="transport-note">弘大入口站搭 AREX 機場快線直達 T1；若行李很多或太累可改搭大型計程車。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    祝我們一家人 2027 首爾之旅平安順心、玩得開心！✨
+  </footer>
+
+</body>
+</html>
+
